@@ -53,6 +53,7 @@ return {
       local cmp = require "cmp"
       local config = require "nvchad.configs.cmp"
 
+      config.mapping["<C-f>"] = cmp.mapping.complete()
       config.mapping["<Tab>"] = cmp.mapping.confirm {
         behavior = cmp.ConfirmBehavior.Replace,
         select = false,
@@ -60,6 +61,8 @@ return {
       config.mapping["<CR>"] = {}
 
       -- table.insert(config.sources, { name = "crates" })
+
+      opts.preselect = cmp.PreselectMode.None
 
       return vim.tbl_deep_extend("force", opts or {}, config)
     end,
@@ -127,6 +130,55 @@ return {
     },
   },
 
+  {
+    "kevinhwang91/nvim-ufo",
+    dependencies = { "kevinhwang91/promise-async" },
+    event = "BufReadPost",
+    keys = {
+      { "zr", function() require("ufo").openFoldsExceptKinds() end },
+      { "zR", function() require("ufo").openAllFolds() end },
+      { "zM", function() require("ufo").closeAllFolds() end },
+      { "K", function()
+        local winid = require('ufo').peekFoldedLinesUnderCursor()
+        if not winid then
+          vim.lsp.buf.hover()
+        end
+      end }
+    },
+    config = function()
+      vim.o.foldcolumn = '0'
+      vim.o.foldlevel = 99
+      vim.o.foldlevelstart = 99
+      vim.o.foldenable = true
+
+      require("ufo").setup({
+        close_fold_kinds_for_ft = {
+          default = {
+            "comment",
+            "line_comment",
+            "block_comment",
+            "documentation_comment",
+          },
+          python = {
+            "comment",
+            "string",
+          },
+        },
+        provider_selector = function(_, filetype, buftype)
+          if buftype ~= "" or filetype == "" then
+            return ""
+          end
+
+          if filetype == "rust" then
+            return { "lsp", "treesitter" }
+          end
+
+          return { "treesitter", "indent" }
+        end,
+      })
+    end,
+  },
+
   -- {
   --   "iamcco/markdown-preview.nvim",
   --   lazy = true,
@@ -155,30 +207,6 @@ return {
 --     local crates = require "crates"
 --     crates.setup(opts)
 --     crates.show()
---   end,
--- },
--- {
---   "kevinhwang91/nvim-ufo",
---   dependencies = { "kevinhwang91/promise-async" },
---   event = "BufRead",
---   keys = {
---     { "zR", function() require("ufo").openAllFolds() end },
---     { "zM", function() require("ufo").closeAllFolds() end },
---     { "K", function()
---       local winid = require('ufo').peekFoldedLinesUnderCursor()
---       if not winid then
---         vim.lsp.buf.hover()
---       end
---     end }
---   },
---   config = function()
---     vim.o.foldcolumn = '1'
---     vim.o.foldlevel = 99
---     vim.o.foldlevelstart = 99
---     vim.o.foldenable = true
---     require("ufo").setup({
---       close_fold_kinds = { "imports" },
---     })
 --   end,
 -- },
 -- {
