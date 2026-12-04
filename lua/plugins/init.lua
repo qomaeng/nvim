@@ -135,7 +135,18 @@ return {
     dependencies = { "kevinhwang91/promise-async" },
     event = "BufReadPost",
     keys = {
-      { "zr", function() require("ufo").openFoldsExceptKinds() end },
+      {
+        "zr",
+        function()
+          require("ufo").openFoldsExceptKinds()
+
+          if vim.bo.filetype == "rust" then
+            local view = vim.fn.winsaveview()
+            vim.cmd([[silent! keeppatterns g/^\s*mod tests {$/normal! zc]])
+            vim.fn.winrestview(view)
+          end
+        end,
+      },
       { "zR", function() require("ufo").openAllFolds() end },
       { "zM", function() require("ufo").closeAllFolds() end },
       { "K", function()
