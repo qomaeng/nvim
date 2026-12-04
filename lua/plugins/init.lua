@@ -179,6 +179,22 @@ return {
     end,
   },
 
+  {
+    "nvim-treesitter/nvim-treesitter-context",
+    event = { "BufReadPost", "BufNewFile" },
+    opts = {
+      enable = true,
+      multiwindow = false,
+      max_lines = 5,
+      min_window_height = 0,
+      line_numbers = true,
+      multiline_threshold = 1,
+      trim_scope = "outer",
+      mode = "cursor",
+      separator = nil,
+    },
+  },
+
   -- {
   --   "iamcco/markdown-preview.nvim",
   --   lazy = true,
