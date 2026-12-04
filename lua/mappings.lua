@@ -73,8 +73,3 @@ map("n", "<leader>cs", function()
     apply = true,
   }
 end, { desc = "vim.lsp.buf.code_action(preferred)" })
-
--- Rust
--- map("n", "<leader>rcu", function()
---   require("crates").upgrade_all_crates()
--- end, { desc = "Upgrade all crates" })
