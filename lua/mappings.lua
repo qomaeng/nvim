@@ -14,9 +14,6 @@ map("n", "<C-x>", function()
   require("nvchad.tabufline").close_buffer()
 end, { desc = "Close buffer" })
 
--- Easy Motion
-map("n", "f", "<Plug>(easymotion-s2)", { desc = "Multi input find motion" })
-
 -- Telescope
 map("n", "<leader>fr", "<CMD>Telescope resume<CR>", {
   desc = "telescope resume previous picker",
