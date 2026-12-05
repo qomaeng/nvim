@@ -1,19 +1,16 @@
 require "nvchad.autocmds"
 
-local autocmd = vim.api.nvim_create_autocmd
-
 -- Restore cursor position on file open
-autocmd("BufReadPost", {
-  pattern = "*",
-  callback = function()
-    local line = vim.fn.line "'\""
-    if
-      line > 1
-      and line <= vim.fn.line "$"
-      and vim.bo.filetype ~= "commit"
-      and vim.fn.index({ "xxd", "gitrebase" }, vim.bo.filetype) == -1
-    then
-      vim.cmd 'normal! g`"'
+vim.api.nvim_create_autocmd({ "BufWinLeave", "BufWinEnter" }, {
+  callback = function(args)
+    if vim.bo.buftype ~= "" or vim.api.nvim_buf_get_name(args.buf) == "" then
+      return
+    end
+
+    if args.event == "BufWinLeave" then
+      vim.cmd("silent! mkview!")
+    else
+      vim.cmd("silent! loadview")
     end
   end,
 })
