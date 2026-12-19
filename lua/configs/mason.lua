@@ -53,7 +53,7 @@ local options = {
     -- "yaml-language-server",
     "yamlfmt",
     "yamllint",
-    "taplo",
+    "tombi",
   },
 }
 

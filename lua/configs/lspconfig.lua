@@ -44,7 +44,7 @@ local servers = {
 
   -- Doc
   marksman = {},
-  taplo = {},
+  tombi = {},
   jsonls = {},
   yamlls = {
     settings = {

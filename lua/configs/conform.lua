@@ -55,7 +55,7 @@ local options = {
     -- cssls:
     --   css, scss, less
     --
-    -- taplo:
+    -- tombi:
     --   toml
     --
     -- jsonls:
