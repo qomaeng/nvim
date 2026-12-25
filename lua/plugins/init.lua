@@ -47,25 +47,14 @@ return {
 
   -- Auto Completion
   {
-    "hrsh7th/nvim-cmp",
-    event = "InsertEnter",
-    opts = function(_, opts)
-      local cmp = require "cmp"
-      local config = require "nvchad.configs.cmp"
-
-      config.mapping["<C-f>"] = cmp.mapping.complete()
-      config.mapping["<Tab>"] = cmp.mapping.confirm {
-        behavior = cmp.ConfirmBehavior.Replace,
-        select = false,
-      }
-      config.mapping["<CR>"] = {}
-
-      -- table.insert(config.sources, { name = "crates" })
-
-      opts.preselect = cmp.PreselectMode.None
-
-      return vim.tbl_deep_extend("force", opts or {}, config)
-    end,
+    "saghen/blink.cmp",
+    opts = {
+      keymap = {
+        ["<C-f>"] = { "show" },
+        ["<Tab>"] = { "accept", "fallback" },
+        ["<CR>"] = { "fallback" },
+      },
+    },
   },
 
   {
